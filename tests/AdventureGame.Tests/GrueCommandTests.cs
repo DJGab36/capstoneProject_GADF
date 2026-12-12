@@ -494,4 +494,15 @@ public class GrueCommandTests
 		Assert.DoesNotContain("You are not carrying SPARE LAMP.", use);
 		Assert.DoesNotContain("You leave the dungeon.", use);
 	}
+	[Fact]
+	public void Capstone_AvailableNonEntryExitInDarknessIsFatal()
+	{
+		string dark = Play("GO EAST", "GO NORTH", "GO WEST", "QUIT");
+		Assert.Contains("A Grue devours you.", dark);
+		Assert.DoesNotContain("You move WEST to Study.", dark);
+
+		string lit = Play("GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "GO WEST", "QUIT");
+		Assert.Contains("You move WEST to Study.", lit);
+		Assert.DoesNotContain("A Grue devours you.", lit);
+	}
 }

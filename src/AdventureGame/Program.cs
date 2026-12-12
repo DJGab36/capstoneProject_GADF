@@ -66,6 +66,8 @@ public class Program
 
 		Lamp spareLamp = new Lamp("Spare Lamp", "A smaller lamp with a dented shade.");
 		entrance.PlaceItem(spareLamp);
+		Room study = new Room("Study", "A cramped study with a cold, empty fireplace.");
+		archive.Connect(WEST, study);
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]

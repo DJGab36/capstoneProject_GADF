@@ -26,7 +26,7 @@ dotnet test
 dotnet run --project src/AdventureGame
 ```
 
-`dotnet test` runs the xUnit test suite (100 tests). All tests should pass.
+`dotnet test` runs the xUnit test suite (101 tests). All tests should pass.
 
 ## How to play
 
