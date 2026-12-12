@@ -59,6 +59,13 @@ public class Program
 		innerHall.PlaceItem(chestKey);
 		innerHall.PlaceChest(chest);
 
+		Room sideChamber = new Room("Side Chamber", "A small chamber lined with dusty tapestries.");
+		innerHall.Connect(NORTH, sideChamber);
+		Door woodenDoor = new Door("Wooden Door");
+		innerHall.AttachDoor(NORTH, woodenDoor);
+
+		Lamp spareLamp = new Lamp("Spare Lamp", "A smaller lamp with a dented shade.");
+		entrance.PlaceItem(spareLamp);
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]

@@ -453,4 +453,45 @@ public class GrueCommandTests
 		Assert.DoesNotContain("A Grue devours you.", malformed);
 		Assert.Contains("You leave the dungeon.", malformed);
 	}
+	[Fact]
+	public void Capstone_UnlockedWoodenDoorOpensWithoutKey()
+	{
+		string output = Play(
+			"GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "TAKE IRON KEY",
+			"GO SOUTH", "OPEN IRON DOOR", "GO EAST", "TAKE WEAPON",
+			"INTERACT LEVER", "GO NORTH", "USE WEAPON ON GOBLIN", "GO EAST",
+			"GO NORTH", "OPEN WOODEN DOOR", "GO NORTH", "QUIT");
+
+		int blocked = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+		int opened = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+		int entered = output.IndexOf("You move NORTH to Side Chamber.", StringComparison.Ordinal);
+
+		Assert.True(blocked >= 0);
+		Assert.True(opened > blocked);
+		Assert.True(entered > opened);
+		Assert.Contains("NORTH door: Wooden Door (closed)", output);
+		Assert.Contains("You leave the dungeon.", output);
+	}
+
+	[Fact]
+	public void Capstone_DroppedSwitchedOffLampInDarknessIsFatalToTakeAndUse()
+	{
+		string take = Play(
+			"TAKE SPARE LAMP", "GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH",
+			"DROP SPARE LAMP", "USE LAMP", "TAKE SPARE LAMP", "QUIT");
+		int dark = take.IndexOf("The room falls dark.", StringComparison.Ordinal);
+		Assert.True(dark >= 0);
+		string afterDark = take.Substring(dark);
+		Assert.Contains("A Grue devours you.", afterDark);
+		Assert.DoesNotContain("You take the Spare Lamp.", afterDark);
+		Assert.DoesNotContain("You leave the dungeon.", take);
+
+		string use = Play(
+			"TAKE SPARE LAMP", "GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH",
+			"DROP SPARE LAMP", "USE LAMP", "USE SPARE LAMP", "QUIT");
+		Assert.Contains("The room falls dark.", use);
+		Assert.Contains("A Grue devours you.", use);
+		Assert.DoesNotContain("You are not carrying SPARE LAMP.", use);
+		Assert.DoesNotContain("You leave the dungeon.", use);
+	}
 }
